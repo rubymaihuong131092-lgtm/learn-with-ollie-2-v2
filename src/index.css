@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    background-color: #ffffff;
+    color: #0f172a;
+  }
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3D Flip Card Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Shake Animation for Wrong Answers */
+@keyframes wrong-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.animate-wrong-shake {
+  animation: wrong-shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Gentle Hop for Ollie */
+@keyframes ollie-hop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-ollie-hop {
+  animation: ollie-hop 0.6s ease-in-out infinite;
+}
+
+/* Camera Flash */
+@keyframes camera-flash {
+  0% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+.animate-camera-flash {
+  animation: camera-flash 0.35s ease-out forwards;
+}
+
+/* Print / PDF Stylesheet */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-report-card,
+  #printable-report-card * {
+    visibility: visible;
+  }
+  #printable-report-card {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 16px !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

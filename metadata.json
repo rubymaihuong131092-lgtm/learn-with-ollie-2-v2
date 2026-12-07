@@ -1,0 +1,6 @@
+{
+  "name": "Learn with Ollie 2 - Unit 1: Back to School",
+  "description": "Interactive English learning app for Unit 1 Back to School with flip flashcards, 4 vocabulary games, sing-along karaoke, story retelling with speech recognition, and exportable student report cards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
